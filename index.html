@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dunklin quarry hearing request</title>
-<meta name="claude:search" content="A step-by-step helper for residents who want to ask South Carolina's environmental agency for a public hearing on the proposed Dunklin quarry in Greenville County (application I-002473). You fill in your details, tick the technical reasons you agree with, add your own words, and the page writes a letter you can copy or email. A plain single-column form with a live letter preview. Also called a public comment letter generator.">
+<meta name="claude:search" content="A step-by-step helper for residents who want to ask South Carolina's environmental agency for a public hearing on the proposed Dunklin quarry in Greenville County (application I-002473). You fill in your details, tick the technical reasons you agree with, add your own words, and the page writes a letter you can copy or email. A plain single-column form with a live letter preview. It also has an optional email sign-up for updates. Also called a public comment letter generator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
 <style>
@@ -64,6 +64,8 @@ section,header,.deadline{position:relative}
 a.cite{font-size:.68em;vertical-align:super;line-height:0;text-decoration:none;font-weight:700;color:var(--accent);padding:0 .15em;margin-left:.1em;border-radius:3px;cursor:help}
 a.cite::before{content:"["attr(data-n)"]"}
 a.cite:hover::after,a.cite:focus::after{content:attr(data-tip);position:absolute;left:18px;right:18px;margin-top:1.7em;z-index:5;background:var(--ink);color:var(--bg);font-size:.82rem;font-weight:400;line-height:1.4;padding:10px 12px;border-radius:6px;white-space:normal;vertical-align:baseline;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+form.signup{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+form.signup label{flex:1 1 240px}
 ol.sources{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
 ol.sources li:target{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
 ol.sources q{color:var(--muted)}
@@ -75,7 +77,7 @@ ol.sources q{color:var(--muted)}
   <header style="display:flex;flex-direction:column;gap:10px">
     <h1>Ask for a public hearing on the Dunklin quarry</h1>
     <p class="lede">Luck Stone has applied to open a 374-acre hard rock quarry at 11318 Augusta Road in Greenville County, near the US 25 and US 76 intersection.<a class="cite" data-s="notice"></a><a class="cite" data-s="acres"></a> This page helps you write and send your own hearing request in about five minutes.</p>
-    <p class="disclaimer">Put together by a neighbor. Not affiliated with the SC Department of Environmental Services (SCDES) or Luck Stone. Nothing you type here is saved or sent anywhere by this page.</p>
+    <p class="disclaimer">Put together by a neighbor. Not affiliated with the SC Department of Environmental Services (SCDES) or Luck Stone. Your letter is built in your own browser and is not saved or sent anywhere by this page. The only thing this page sends is an email address, and only if you choose to join the updates list near the bottom.</p>
   </header>
 
   <div class="deadline" role="status">
@@ -162,6 +164,18 @@ ol.sources q{color:var(--muted)}
     <p class="hint">This page summarizes one neighbor's reading of the posted application files. It is not legal advice, and it may have missed something. Read the files yourself if you can, and only send what you believe is true.</p>
     <p class="hint">Keep a copy of what you sent and the date. Then share this page with a neighbor.</p>
   </section>
+  <section id="updates">
+    <h2>Get updates from your neighbors</h2>
+    <p>Join the email list to hear about hearing dates, comment deadlines and what SCDES decides. This is optional and separate from your letter.</p>
+    <form class="signup" action="https://buttondown.com/api/emails/embed-subscribe/localfoodnativeplants" method="post" target="_blank">
+      <label class="field" for="bd-email">Email address<input type="email" id="bd-email" name="email" autocomplete="email" required></label>
+      <input type="hidden" name="embed" value="1">
+      <input type="hidden" name="tag" value="dunklin-quarry">
+      <button class="primary" type="submit">Join the list</button>
+    </form>
+    <p class="hint">The list is run by a neighbor through Buttondown, a mailing-list service, which opens in a new tab to confirm your sign-up. Your address is used only for updates about this mine application and is not shared. Every email has an unsubscribe link.</p>
+  </section>
+
   <section id="sources-section">
     <h2>Sources</h2>
     <p class="hint">Page numbers are PDF pages of the application files SCDES has posted for application I-002473 at des.sc.gov/publicnotices. The state law is at scstatehouse.gov/code/t48c020.php.</p>
