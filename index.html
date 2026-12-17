@@ -41,6 +41,9 @@ section{background:var(--surface);border:1px solid var(--line);border-radius:8px
 .num{font-family:var(--display);font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:50%;width:1.8em;height:1.8em;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:.95rem}
 .facts{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+@media (max-width:520px){.grid3{grid-template-columns:1fr}}
+select{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%}
 @media (max-width:520px){.grid{grid-template-columns:1fr}}
 label.field{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem}
 input[type=text],input[type=email],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%}
@@ -102,9 +105,23 @@ ol.sources q{color:var(--muted)}
       <label class="field" for="contact">Phone or email<input type="text" id="contact"></label>
     </div>
     <label class="field" for="address">Street address, city, ZIP<input type="text" id="address" autocomplete="street-address"></label>
-    <label class="field" for="distance">Roughly how far are you from the site, and in which direction?<input type="text" id="distance" placeholder="For example: about 1 mile southeast"></label>
-    <label class="check" for="haswell"><input type="checkbox" id="haswell"><span>My household uses a private well</span></label>
-    <label class="check" for="hasfarm"><input type="checkbox" id="hasfarm"><span>I farm, or keep livestock, a pond or irrigation, near the site</span></label>
+    <p class="hint">These three choices write the opening sentence of your letter, for example "I farm about 5 miles south of the proposed mine site."</p>
+    <div class="grid3">
+      <label class="field" for="rel">I...<select id="rel">
+        <option value="">Choose</option><option>live</option><option>farm</option><option>live and farm</option><option>own property</option><option>work</option><option>own a business</option>
+      </select></label>
+      <label class="field" for="dist">How far<select id="dist">
+        <option value="">Choose</option><option>less than half a mile</option><option>about 1 mile</option><option>about 2 miles</option><option>about 3 miles</option><option>less than 5 miles</option><option>about 5 miles</option><option>about 10 miles</option><option>more than 10 miles</option>
+      </select></label>
+      <label class="field" for="dir">Direction from the site<select id="dir">
+        <option value="">Not sure</option><option>north</option><option>northeast</option><option>east</option><option>southeast</option><option>south</option><option>southwest</option><option>west</option><option>northwest</option>
+      </select></label>
+    </div>
+    <p class="hint">Tick anything you depend on. These become one sentence.</p>
+    <label class="check" for="haswell"><input type="checkbox" id="haswell"><span>A private well for my home</span></label>
+    <label class="check" for="haslivestock"><input type="checkbox" id="haslivestock"><span>Water for livestock</span></label>
+    <label class="check" for="haspond"><input type="checkbox" id="haspond"><span>A pond, spring or creek on my land</span></label>
+    <label class="check" for="hasirrigation"><input type="checkbox" id="hasirrigation"><span>Irrigation for crops</span></label>
   </section>
 
   <section>
@@ -118,8 +135,8 @@ ol.sources q{color:var(--muted)}
 
   <section>
     <div class="step"><span class="num">3</span><h2>In your own words</h2></div>
-    <p class="hint">This matters most. Letters that are word-for-word the same carry less weight. Say how long you have lived or farmed here, what you depend on (well, pond, creek, pasture), and what worries you.</p>
-    <label class="field" for="own">Your statement<textarea id="own" placeholder="For example: We have farmed 40 acres on Scott Road since 1998. Our cattle drink from a spring-fed pond and our house is on a 180-foot well."></textarea></label>
+    <p class="hint">This matters most. Letters that are word-for-word the same carry less weight. Your letter already opens with where you are and what you depend on, so use this space for the rest: how long you have been here and what worries you.</p>
+    <label class="field" for="own">Your statement<textarea id="own" placeholder="For example: My family has farmed here since 1998. I am concerned about the long-term security of the water table and about water quality in the Saluda River."></textarea></label>
   </section>
 
   <section>
@@ -199,7 +216,7 @@ ol.sources q{color:var(--muted)}
   function today(){return new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
   function build(){
     var name=$('name').value.trim(), addr=$('address').value.trim(), contact=$('contact').value.trim();
-    var dist=$('distance').value.trim(), own=$('own').value.trim();
+    var own=$('own').value.trim(), rel=$('rel').value, dist=$('dist').value, dir=$('dir').value;
     var L=[];
     L.push('REQUEST FOR PUBLIC HEARING');
     L.push('Mine Operating Permit Application I-002473');
@@ -212,9 +229,14 @@ ol.sources q{color:var(--muted)}
     if(contact)L.push(contact);
     L.push('');
     var about=[];
-    if(dist)about.push('I live or own property '+dist.replace(/\.$/,'')+' of the proposed mine site.');
-    if($('haswell').checked)about.push('My household depends on a private well.');
-    if($('hasfarm').checked)about.push('I farm or keep livestock, a pond or irrigation near the site.');
+    if(rel&&dist)about.push('I '+rel+' '+dist+(dir?' '+dir+' of':' from')+' the proposed mine site.');
+    else if(rel)about.push('I '+rel+' near the proposed mine site.');
+    var dep=[];
+    if($('haswell').checked)dep.push('a private well for my home');
+    if($('haslivestock').checked)dep.push('water for livestock');
+    if($('haspond').checked)dep.push('a pond, spring or creek on my land');
+    if($('hasirrigation').checked)dep.push('irrigation for crops');
+    if(dep.length)about.push('I depend on '+(dep.length>1?dep.slice(0,-1).join(', ')+' and '+dep[dep.length-1]:dep[0])+'.');
     if(about.length){L.push(about.join(' '));L.push('')}
     if(own){L.push(own);L.push('')}
     L.push('Under S.C. Code Section 48-20-70, I request a public hearing on application I-002473.');
