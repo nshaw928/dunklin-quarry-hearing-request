@@ -57,6 +57,13 @@ button.primary{background:var(--accent);color:var(--accent-ink);border:1px solid
 .btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
 #copied{font-size:.9rem;color:var(--muted)}
 ol.send{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+section,header,.deadline{position:relative}
+a.cite{font-size:.68em;vertical-align:super;line-height:0;text-decoration:none;font-weight:700;color:var(--accent);padding:0 .15em;margin-left:.1em;border-radius:3px;cursor:help}
+a.cite::before{content:"["attr(data-n)"]"}
+a.cite:hover::after,a.cite:focus::after{content:attr(data-tip);position:absolute;left:18px;right:18px;margin-top:1.7em;z-index:5;background:var(--ink);color:var(--bg);font-size:.82rem;font-weight:400;line-height:1.4;padding:10px 12px;border-radius:6px;white-space:normal;vertical-align:baseline;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+ol.sources{margin:0;padding-left:1.6em;display:flex;flex-direction:column;gap:10px;font-size:.9rem}
+ol.sources li:target{outline:3px solid var(--accent);outline-offset:4px;border-radius:4px}
+ol.sources q{color:var(--muted)}
 .mono{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
 </style>
 </head>
@@ -64,27 +71,28 @@ ol.send{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
 <main>
   <header style="display:flex;flex-direction:column;gap:10px">
     <h1>Ask for a public hearing on the Dunklin quarry</h1>
-    <p class="lede">Luck Stone has applied to open a 374-acre hard rock quarry at 11318 Augusta Road in Greenville County, near the US 25 and US 76 intersection. This page helps you write and send your own hearing request in about five minutes.</p>
+    <p class="lede">Luck Stone has applied to open a 374-acre hard rock quarry at 11318 Augusta Road in Greenville County, near the US 25 and US 76 intersection.<a class="cite" data-s="notice"></a><a class="cite" data-s="acres"></a> This page helps you write and send your own hearing request in about five minutes.</p>
     <p class="disclaimer">Put together by a neighbor. Not affiliated with the SC Department of Environmental Services (SCDES) or Luck Stone. Nothing you type here is saved or sent anywhere by this page.</p>
   </header>
 
   <div class="deadline" role="status">
     <p><strong id="dl-head">Hearing requests are due within 15 days of the public notice.</strong></p>
     <p id="dl-body">The notice is dated December 3, 2026, which puts the deadline at December 18, 2026.</p>
+    <p class="hint">Where these dates come from<a class="cite" data-s="law15"></a><a class="cite" data-s="noticedate"></a><a class="cite" data-s="comments"></a></p>
     <p class="hint">If the newspaper notice ran later than December 3, the deadline moves later too. To confirm, call SCDES at (803) 898-3079. Written comments are accepted through December 25, 2026.</p>
   </div>
 
   <section>
     <h2>Why it takes ten of us</h2>
-    <p>State law (S.C. Code 48-20-70) says SCDES must hold a public hearing if ten people ask for one and give technical reasons. A group or association with ten or more members, or a local government, also counts. One letter is not enough, so please send yours and pass this page on.</p>
+    <p>State law (S.C. Code 48-20-70) says SCDES must hold a public hearing if ten people ask for one and give technical reasons. A group or association with ten or more members, or a local government, also counts.<a class="cite" data-s="law10"></a> One letter is not enough, so please send yours and pass this page on.</p>
     <h2>What is proposed</h2>
     <ul class="facts">
-      <li>374 acres permitted, 313.7 acres disturbed, with a pit about 310 to 370 feet deep.</li>
-      <li>Blasting and rock crushing, possibly with a wash plant, for the "life of mine". The company's water study assumes 72 years.</li>
-      <li>After 50 years, the company's own model predicts the water table dropping 20 feet as far as 1.9 miles north of the pit, and 5 feet as far as 3.3 miles north.</li>
-      <li>About two miles of year-round streams on the property, draining to Mountain Creek and the Saluda River.</li>
+      <li>374 acres permitted, 313.7 acres disturbed, with a pit about 310 to 370 feet deep.<a class="cite" data-s="acres"></a><a class="cite" data-s="depth"></a></li>
+      <li>Blasting and rock crushing, possibly with a wash plant, for the "life of mine". The company's water study assumes 72 years.<a class="cite" data-s="ops"></a><a class="cite" data-s="life"></a></li>
+      <li>After 50 years, the company's own model predicts the water table dropping at least 20 feet as far as 1.9 miles north and 1.7 miles southeast of the pit, and at least 5 feet as far as 3.3 miles north and 2.8 miles southeast.<a class="cite" data-s="drawdown"></a></li>
+      <li>About two miles of year-round streams on the property, draining to Mountain Creek and the Saluda River.<a class="cite" data-s="streams"></a></li>
     </ul>
-    <p class="hint">These figures come from the application files posted by SCDES (application I-002473).</p>
+    <p class="hint">These figures come from the application files posted by SCDES (application I-002473). Hover over or tap a small number to see the source. The full list is at the bottom of the page.</p>
   </section>
 
   <section>
@@ -102,10 +110,10 @@ ol.send{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
   <section>
     <div class="step"><span class="num">2</span><h2>Technical reasons you agree with</h2></div>
     <p class="hint">A request has to give technical reasons. Each of these comes from the company's own documents. Untick any you do not want in your letter.</p>
-    <label class="check" for="r-water"><input type="checkbox" id="r-water" checked><span>Groundwater and wells<small>Drawdown is predicted miles beyond the site, but wells were only looked for within half a mile.</small></span></label>
-    <label class="check" for="r-streams"><input type="checkbox" id="r-streams" checked><span>Streams and wetlands<small>No Army Corps decision is in the file, and the stream survey was done during drought.</small></span></label>
-    <label class="check" for="r-wildlife"><input type="checkbox" id="r-wildlife" checked><span>Wildlife<small>The bat survey the state wildlife agency suggested was not done, and no agency has signed off.</small></span></label>
-    <label class="check" for="r-blast"><input type="checkbox" id="r-blast" checked><span>Blasting near homes<small>The nearest home is 1,000 feet away and about 60 properties sit within half a mile.</small></span></label>
+    <label class="check" for="r-water"><input type="checkbox" id="r-water" checked><span>Groundwater and wells<small>Drawdown is predicted miles beyond the site, but wells were only looked for within half a mile.<a class="cite" data-s="drawdown"></a><a class="cite" data-s="wells"></a></small></span></label>
+    <label class="check" for="r-streams"><input type="checkbox" id="r-streams" checked><span>Streams and wetlands<small>No Army Corps decision is in the file, and the stream survey was done during drought.<a class="cite" data-s="corps"></a><a class="cite" data-s="dry"></a></small></span></label>
+    <label class="check" for="r-wildlife"><input type="checkbox" id="r-wildlife" checked><span>Wildlife<small>The bat survey the state wildlife agency suggested was not done, and no agency has signed off.<a class="cite" data-s="bats"></a><a class="cite" data-s="agencies"></a></small></span></label>
+    <label class="check" for="r-blast"><input type="checkbox" id="r-blast" checked><span>Blasting near homes<small>The nearest home is 1,000 feet away and about 60 properties sit within half a mile.<a class="cite" data-s="nearest"></a><a class="cite" data-s="blastmap"></a></small></span></label>
   </section>
 
   <section>
@@ -136,9 +144,50 @@ ol.send{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
     </div>
     <p class="hint">Keep a copy of what you sent and the date. Then share this page with a neighbor.</p>
   </section>
+  <section id="sources-section">
+    <h2>Sources</h2>
+    <p class="hint">Page numbers are PDF pages of the application files SCDES has posted for application I-002473 at des.sc.gov/publicnotices. The state law is at scstatehouse.gov/code/t48c020.php.</p>
+    <ol class="sources" id="sources"></ol>
+  </section>
 </main>
 
 <script>
+(function(){
+  var S=[
+   ['notice','SCDES Public Notice of Intent to Mine, December 3, 2026','Luck Stone Corporation has applied to SCDES for a permit to mine gneiss at a site located at 11318 Augusta Road in Greenville County'],
+   ['acres','Mine permit application, pages 7-8','Total acres for which permit is being requested: 374.0. Total Affected Acres: 313.7'],
+   ['noticedate','SCDES Public Notice of Intent to Mine','Date: December 3, 2026. Fifteen calendar days later is December 18, 2026.'],
+   ['law15','S.C. Code Section 48-20-70','The request for a public hearing must be made within fifteen calendar days from the latest date of public notice of an application.'],
+   ['comments','SCDES Public Notice of Intent to Mine','will accept written comments through December 25, 2026'],
+   ['law10','S.C. Code Section 48-20-70','Opportunity for public hearing must be granted if requested by ten persons or by a governmental subdivision or agency or by an association having not less than ten members and if the request for a hearing is based on sufficient technical reasons.'],
+   ['depth','Mine permit application, page 7, and Hydrogeologic Assessment Report, page 17','Application: 310 feet bgs - 400 feet msl. Hydrogeologic report: a final bottom elevation of approximately 400 feet (370 feet bgs)'],
+   ['ops','Mine permit application, page 6','The gneiss will be drilled, explosives loaded and blasted ... primary, secondary and possibly tertiary crushers ... A wash plant may be used to remove fines from some products.'],
+   ['life','Mine permit application, page 9, and Hydrogeologic Assessment Report, page 17','Application: Number of years for which this permit is requested: Life of Mine. Hydrogeologic report: over the proposed 72 years of operation'],
+   ['drawdown','Hydrogeologic Assessment Report (Bunnell Lammons Engineering, August 21, 2026), page 22','After 50 years, relative to the extraction area, the 5-ft drawdown contour extends approximately 3.3 miles north, 2.8 miles southeast, 1.6 miles east, and 1 mile west. ... the 20-ft drawdown contour extends approximately 1.9 miles north, 1.7 miles southeast, 1.3 miles east, and 0.8 miles west'],
+   ['streams','Army Corps determination request, map on page 13, and Hydrogeologic Assessment Report, pages 7 and 9','Jurisdictional Perennial Stream (~10,228 Linear Ft.), which is 1.94 miles. Two (2) unnamed tributaries flow west to a tributary of Mountain Creek ... Mountain Creek and eventually the Saluda River are the expected discharge zones'],
+   ['wells','Hydrogeologic Assessment Report, page 11','BLE conducted a vehicular reconnaissance of properties accessible from public rights-of-way within a 0.5-mile radius of the proposed extraction area.'],
+   ['corps','Army Corps determination request (HHNT, March 2026), pages 1 and 13','On behalf of Greenfield Timber, LLC ... is herein submitting the enclosed Approved Jurisdictional Determination (AJD) request. Map note: THE FEATURES DEPICTED ARE NOT CONSIDERED FORMALLY VERIFIED UNTIL APPROVED IN WRITING BY THE USACE.'],
+   ['dry','Army Corps determination request, pages 5, 77 and 79','Delineation dates February 9-10, 2026. Antecedent Precipitation Tool: Drier than Normal - 6. U.S. Drought Monitor, February 10, 2026: 100 percent of South Carolina in moderate drought or worse.'],
+   ['bats','Protected Species Habitat Assessment (S&ME, March 2026), page 45, state wildlife agency letter','the SCDNR strongly suggests acoustic surveys be conducted by a qualified individual during the summer months to assess the use of the area to be cleared by tricolored bats. The assessment reports a walkover of the site only; a text search finds no acoustic survey.'],
+   ['agencies','Protected Species Habitat Assessment, pages 5 and 42','In the future S&ME may request the technical assistance of the U.S. Fish and Wildlife Service. SCDNR: comments are not submitted as final agency comments'],
+   ['nearest','Mine permit application, page 7','Distance to the nearest inhabited structure not owned or leased by the applicant. 1,000 feet'],
+   ['blastmap','Blasting Setbacks and 1/2 Mile Pre-Blast Survey Area map','Pre-blast survey area includes structures within 1/2 mile (2,640 feet) of planned blasting operations. The map numbers parcels 1 through 60, plus 1A, 32A and 49A.']
+  ];
+  var idx={}, list=document.getElementById('sources');
+  S.forEach(function(s,i){
+    idx[s[0]]={n:i+1,tip:s[1]+': "'+s[2]+'"'};
+    var li=document.createElement('li'); li.id='src-'+s[0];
+    var b=document.createElement('strong'); b.textContent=s[1]+'. ';
+    var q=document.createElement('q'); q.textContent=s[2];
+    li.appendChild(b); li.appendChild(q); list.appendChild(li);
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('a.cite'),function(a){
+    var s=idx[a.getAttribute('data-s')]; if(!s)return;
+    a.setAttribute('data-n',s.n); a.setAttribute('data-tip',s.tip);
+    a.setAttribute('aria-label','Source '+s.n+': '+s.tip);
+    a.href='#src-'+a.getAttribute('data-s');
+  });
+})();
 (function(){
   var $=function(i){return document.getElementById(i)};
   var REASONS={
