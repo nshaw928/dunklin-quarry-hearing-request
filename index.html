@@ -126,11 +126,11 @@ ol.sources q{color:var(--muted)}
 
   <section>
     <div class="step"><span class="num">2</span><h2>Technical reasons you agree with</h2></div>
-    <p class="hint">A request has to give technical reasons. Each of these comes from the company's own documents. Untick any you do not want in your letter.</p>
-    <label class="check" for="r-water"><input type="checkbox" id="r-water" checked><span>Groundwater and wells<small>Drawdown is predicted miles beyond the site, but wells were only looked for within half a mile.<a class="cite" data-s="drawdown"></a><a class="cite" data-s="wells"></a></small></span></label>
-    <label class="check" for="r-streams"><input type="checkbox" id="r-streams" checked><span>Streams and wetlands<small>No Army Corps decision is in the file, and the stream survey was done during drought.<a class="cite" data-s="corps"></a><a class="cite" data-s="dry"></a></small></span></label>
-    <label class="check" for="r-wildlife"><input type="checkbox" id="r-wildlife" checked><span>Wildlife<small>The bat survey the state wildlife agency suggested was not done, and no agency has signed off.<a class="cite" data-s="bats"></a><a class="cite" data-s="agencies"></a></small></span></label>
-    <label class="check" for="r-blast"><input type="checkbox" id="r-blast" checked><span>Blasting near homes<small>The nearest home is 1,000 feet away and about 60 properties sit within half a mile.<a class="cite" data-s="nearest"></a><a class="cite" data-s="blastmap"></a></small></span></label>
+    <p class="hint">A request has to give technical reasons. Each of these comes from the company's own documents, as posted by SCDES on December 17, 2026. They describe what those files show and do not show; newer filings may exist. Untick any you do not want in your letter.</p>
+    <label class="check" for="r-water"><input type="checkbox" id="r-water" checked><span>Groundwater and wells<small>Drawdown is predicted miles beyond the site, but the well inventory covered only half a mile.<a class="cite" data-s="drawdown"></a><a class="cite" data-s="wells"></a></small></span></label>
+    <label class="check" for="r-streams"><input type="checkbox" id="r-streams" checked><span>Streams and wetlands<small>The posted file is a request for an Army Corps decision, not the decision itself, and the stream survey was done during drought.<a class="cite" data-s="corps"></a><a class="cite" data-s="dry"></a></small></span></label>
+    <label class="check" for="r-wildlife"><input type="checkbox" id="r-wildlife" checked><span>Wildlife<small>The posted assessment does not report the bat survey the state wildlife agency suggested, and includes no agency sign-off.<a class="cite" data-s="bats"></a><a class="cite" data-s="agencies"></a></small></span></label>
+    <label class="check" for="r-blast"><input type="checkbox" id="r-blast" checked><span>Blasting near homes<small>The nearest occupied building not owned by the company is 1,000 feet away, and about 60 properties sit within half a mile.<a class="cite" data-s="nearest"></a><a class="cite" data-s="blastmap"></a></small></span></label>
   </section>
 
   <section>
@@ -159,6 +159,7 @@ ol.sources q{color:var(--muted)}
       <a class="btn secondary" id="mail" href="mailto:Colby.Myers@des.sc.gov">Open in my email app</a>
       <span class="hint">If nothing opens, copy the letter and paste it into a new email.</span>
     </div>
+    <p class="hint">This page summarizes one neighbor's reading of the posted application files. It is not legal advice, and it may have missed something. Read the files yourself if you can, and only send what you believe is true.</p>
     <p class="hint">Keep a copy of what you sent and the date. Then share this page with a neighbor.</p>
   </section>
   <section id="sources-section">
@@ -208,9 +209,9 @@ ol.sources q{color:var(--muted)}
 (function(){
   var $=function(i){return document.getElementById(i)};
   var REASONS={
-    'r-water':'Groundwater. The applicant\'s Hydrogeologic Assessment states that "Groundwater drawdown is anticipated beyond the proposed permit boundary" (p. 22). After 50 years it predicts a 20-foot drawdown contour about 1.9 miles north and 1.7 miles southeast of the pit, and a 5-foot contour about 3.3 miles north and 2.8 miles southeast (p. 22). Private wells were inventoried only within 0.5 mile, by driving public roads (pp. 10-11). Wells, farm ponds, springs and livestock water in the rest of the predicted drawdown area have not been identified or evaluated.',
-    'r-streams':'Streams and wetlands. The document filed as the Army Corps jurisdictional determination is a consultant\'s request for one, submitted for "Greenfield Timber, LLC / Proposed Greenville Industrial Development" (p. 1). It states the features "are not considered formally verified until approved in writing by the USACE" (p. 13). The fieldwork was done on February 9-10, 2026 at an Antecedent Precipitation result of "Drier than Normal" during drought (pp. 77-79).',
-    'r-wildlife':'Wildlife. SCDNR "strongly suggests acoustic surveys" for the tricolored bat and a clearing moratorium from May 1 to July 31 (Protected Species Habitat Assessment, p. 45). No acoustic survey was done. The species lists were requested for a "Commercial Development" (pp. 32, 41), not a quarry, and no wildlife agency has reviewed or concurred.',
+    'r-water':'Groundwater. The applicant\'s Hydrogeologic Assessment states that "Groundwater drawdown is anticipated beyond the proposed permit boundary" (p. 22). After 50 years it predicts a 20-foot drawdown contour about 1.9 miles north and 1.7 miles southeast of the pit, and a 5-foot contour about 3.3 miles north and 2.8 miles southeast (p. 22). Private wells were inventoried only within 0.5 mile, by driving public roads (pp. 10-11). The report does not identify or evaluate wells, farm ponds, springs or livestock water in the rest of the predicted drawdown area.',
+    'r-streams':'Streams and wetlands. The document posted as the Army Corps jurisdictional determination appears to be a consultant\'s request for one, submitted for "Greenfield Timber, LLC / Proposed Greenville Industrial Development" (p. 1). It states the features "are not considered formally verified until approved in writing by the USACE" (p. 13). The fieldwork was done on February 9-10, 2026 at an Antecedent Precipitation result of "Drier than Normal" during drought (pp. 77-79). If the Corps has since issued a determination, it is not among the posted files.',
+    'r-wildlife':'Wildlife. SCDNR "strongly suggests acoustic surveys" for the tricolored bat and a clearing moratorium from May 1 to July 31 (Protected Species Habitat Assessment, p. 45). The assessment describes a habitat walkover and does not report an acoustic survey. The species lists were requested for a "Commercial Development" (pp. 32, 41) and do not describe a quarry. The posted files include no written review or concurrence from the U.S. Fish and Wildlife Service or SCDNR.',
     'r-blast':'Blasting and neighbors. The application reports the nearest inhabited structure at 1,000 feet from blasting (Application, p. 7), and the pre-blast survey map numbers about 60 properties within one-half mile.'
   };
   function today(){return new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
@@ -246,6 +247,8 @@ ol.sources q{color:var(--muted)}
       L.push('');
       picked.forEach(function(k,i){L.push((i+1)+'. '+REASONS[k]);L.push('')});
     }else{L.push('')}
+    L.push('These points are based on my reading of the application files SCDES had posted as of December 17, 2026. If the applicant has since submitted additional studies, agency responses or corrections, I ask that they be made available for public review.');
+    L.push('');
     L.push('Please also extend the written comment period, and send me written notice of the hearing and of the Department\'s decision.');
     L.push('');
     L.push('Sincerely,');
