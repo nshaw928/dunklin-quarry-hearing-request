@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dunklin quarry hearing request</title>
+<meta name="claude:search" content="A step-by-step helper for residents who want to ask South Carolina's environmental agency for a public hearing on the proposed Dunklin quarry in Greenville County (application I-002473). You fill in your details, tick the technical reasons you agree with, add your own words, and the page writes a letter you can copy or email. A plain single-column form with a live letter preview. Also called a public comment letter generator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700&family=Zilla+Slab:wght@600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: one reading column, numbered steps down the page, letter preview as a "sheet of paper" at the end. */
+:root{
+  --bg:#eef1ec; --surface:#ffffff; --ink:#18231c; --muted:#56635a; --line:#cdd5cc;
+  --accent:#1d5a78; --accent-ink:#ffffff; --warn:#a4540a; --warn-bg:#fbefdc;
+  --display:"Zilla Slab",Georgia,serif; --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121a15; --surface:#1b251f; --ink:#e7ede8; --muted:#a2afa6; --line:#34423a;
+    --accent:#7fc0e0; --accent-ink:#0d1a21; --warn:#f0b262; --warn-bg:#33270f; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121a15; --surface:#1b251f; --ink:#e7ede8; --muted:#a2afa6; --line:#34423a;
+  --accent:#7fc0e0; --accent-ink:#0d1a21; --warn:#f0b262; --warn-bg:#33270f; color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55}
+main{max-width:720px;margin:0 auto;padding:28px 18px 64px;display:flex;flex-direction:column;gap:22px}
+h1{font-family:var(--display);font-size:2rem;line-height:1.15;margin:0;text-wrap:balance}
+h2{font-family:var(--display);font-size:1.3rem;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}
+a{color:var(--accent)}
+.lede{color:var(--muted)}
+.disclaimer{font-size:.88rem;color:var(--muted)}
+.deadline{background:var(--warn-bg);border-left:5px solid var(--warn);padding:14px 16px;border-radius:4px;display:flex;flex-direction:column;gap:6px}
+.deadline strong{color:var(--warn)}
+section{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px 18px;display:flex;flex-direction:column;gap:14px}
+.step{display:flex;gap:12px;align-items:baseline}
+.num{font-family:var(--display);font-weight:700;color:var(--accent-ink);background:var(--accent);border-radius:50%;width:1.8em;height:1.8em;display:inline-flex;align-items:center;justify-content:center;flex:none;font-size:.95rem}
+.facts{margin:0;padding-left:1.1em;display:flex;flex-direction:column;gap:6px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:520px){.grid{grid-template-columns:1fr}}
+label.field{display:flex;flex-direction:column;gap:4px;font-weight:600;font-size:.92rem}
+input[type=text],input[type=email],textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:9px 10px;width:100%}
+textarea{min-height:120px;resize:vertical}
+.check{display:flex;gap:10px;align-items:flex-start}
+.check input{margin-top:.3em;width:1.1em;height:1.1em;flex:none;accent-color:var(--accent)}
+.check span small{display:block;color:var(--muted);font-size:.88rem}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.hint{font-size:.9rem;color:var(--muted)}
+#letter{white-space:pre-wrap;font-family:var(--body);font-size:.95rem;background:var(--bg);border:1px solid var(--line);border-radius:6px;padding:16px;margin:0;overflow-wrap:anywhere}
+.actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button,.btn{font:inherit;font-weight:700;border-radius:6px;padding:10px 16px;cursor:pointer;text-decoration:none;display:inline-block}
+button.primary{background:var(--accent);color:var(--accent-ink);border:1px solid var(--accent)}
+.btn.secondary{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+#copied{font-size:.9rem;color:var(--muted)}
+ol.send{margin:0;padding-left:1.2em;display:flex;flex-direction:column;gap:8px}
+.mono{font-variant-numeric:tabular-nums;font-weight:600;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+<main>
+  <header style="display:flex;flex-direction:column;gap:10px">
+    <h1>Ask for a public hearing on the Dunklin quarry</h1>
+    <p class="lede">Luck Stone has applied to open a 374-acre hard rock quarry at 11318 Augusta Road in Greenville County, near the US 25 and US 76 intersection. This page helps you write and send your own hearing request in about five minutes.</p>
+    <p class="disclaimer">Put together by a neighbor. Not affiliated with the SC Department of Environmental Services (SCDES) or Luck Stone. Nothing you type here is saved or sent anywhere by this page.</p>
+  </header>
+
+  <div class="deadline" role="status">
+    <p><strong id="dl-head">Hearing requests are due within 15 days of the public notice.</strong></p>
+    <p id="dl-body">The notice is dated December 3, 2026, which puts the deadline at December 18, 2026.</p>
+    <p class="hint">If the newspaper notice ran later than December 3, the deadline moves later too. To confirm, call SCDES at (803) 898-3079. Written comments are accepted through December 25, 2026.</p>
+  </div>
+
+  <section>
+    <h2>Why it takes ten of us</h2>
+    <p>State law (S.C. Code 48-20-70) says SCDES must hold a public hearing if ten people ask for one and give technical reasons. A group or association with ten or more members, or a local government, also counts. One letter is not enough, so please send yours and pass this page on.</p>
+    <h2>What is proposed</h2>
+    <ul class="facts">
+      <li>374 acres permitted, 313.7 acres disturbed, with a pit about 310 to 370 feet deep.</li>
+      <li>Blasting, rock crushing and a wash plant, for the "life of mine". The company's water study assumes 72 years.</li>
+      <li>The company's own model predicts the water table dropping 20 feet as far as 1.9 miles north of the pit, and 5 feet as far as 3.3 miles north.</li>
+      <li>About two miles of year-round streams on the property, draining to Mountain Creek and the Saluda River.</li>
+    </ul>
+    <p class="hint">These figures come from the application files posted by SCDES (application I-002473).</p>
+  </section>
+
+  <section>
+    <div class="step"><span class="num">1</span><h2>About you</h2></div>
+    <div class="grid">
+      <label class="field" for="name">Full name<input type="text" id="name" autocomplete="name"></label>
+      <label class="field" for="contact">Phone or email<input type="text" id="contact"></label>
+    </div>
+    <label class="field" for="address">Street address, city, ZIP<input type="text" id="address" autocomplete="street-address"></label>
+    <label class="field" for="distance">Roughly how far are you from the site, and in which direction?<input type="text" id="distance" placeholder="For example: about 1 mile southeast"></label>
+    <label class="check" for="haswell"><input type="checkbox" id="haswell"><span>My household uses a private well</span></label>
+    <label class="check" for="hasfarm"><input type="checkbox" id="hasfarm"><span>I farm, or keep livestock, a pond or irrigation, near the site</span></label>
+  </section>
+
+  <section>
+    <div class="step"><span class="num">2</span><h2>Technical reasons you agree with</h2></div>
+    <p class="hint">A request has to give technical reasons. Each of these comes from the company's own documents. Untick any you do not want in your letter.</p>
+    <label class="check" for="r-water"><input type="checkbox" id="r-water" checked><span>Groundwater and wells<small>Drawdown is predicted miles beyond the site, but wells were only looked for within half a mile.</small></span></label>
+    <label class="check" for="r-streams"><input type="checkbox" id="r-streams" checked><span>Streams and wetlands<small>No Army Corps decision is in the file, and the stream survey was done during drought.</small></span></label>
+    <label class="check" for="r-wildlife"><input type="checkbox" id="r-wildlife" checked><span>Wildlife<small>The bat survey the state wildlife agency suggested was not done, and no agency has signed off.</small></span></label>
+    <label class="check" for="r-blast"><input type="checkbox" id="r-blast" checked><span>Blasting near homes<small>The nearest home is 1,000 feet away and about 60 properties sit within half a mile.</small></span></label>
+  </section>
+
+  <section>
+    <div class="step"><span class="num">3</span><h2>In your own words</h2></div>
+    <p class="hint">This matters most. Letters that are word-for-word the same carry less weight. Say how long you have lived or farmed here, what you depend on (well, pond, creek, pasture), and what worries you.</p>
+    <label class="field" for="own">Your statement<textarea id="own" placeholder="For example: We have farmed 40 acres on Scott Road since 1998. Our cattle drink from a spring-fed pond and our house is on a 180-foot well."></textarea></label>
+  </section>
+
+  <section>
+    <div class="step"><span class="num">4</span><h2>Your letter</h2></div>
+    <pre id="letter" aria-live="polite"></pre>
+    <div class="actions">
+      <button class="primary" type="button" id="copy">Copy letter</button>
+      <span id="copied" role="status"></span>
+    </div>
+  </section>
+
+  <section>
+    <div class="step"><span class="num">5</span><h2>Send it</h2></div>
+    <p>Sending it both ways is best.</p>
+    <ol class="send">
+      <li><strong>SCDES website.</strong> Open <a href="https://des.sc.gov/publicnotices" target="_blank" rel="noopener">des.sc.gov/publicnotices</a>, find Luck Companies Dunklin Development (I-002473), choose "Add Comment" at the top, and paste your letter.</li>
+      <li><strong>Email.</strong> Send it to <span class="mono">Colby.Myers@des.sc.gov</span> with the subject <span class="mono">Request for public hearing, Mine Application I-002473</span>.</li>
+    </ol>
+    <div class="actions">
+      <a class="btn secondary" id="mail" href="mailto:Colby.Myers@des.sc.gov">Open in my email app</a>
+      <span class="hint">If nothing opens, copy the letter and paste it into a new email.</span>
+    </div>
+    <p class="hint">Keep a copy of what you sent and the date. Then share this page with a neighbor.</p>
+  </section>
+</main>
+
+<script>
+(function(){
+  var $=function(i){return document.getElementById(i)};
+  var REASONS={
+    'r-water':'Groundwater. The applicant\'s Hydrogeologic Assessment states that "Groundwater drawdown is anticipated beyond the proposed permit boundary" (p. 22). After 50 years it predicts a 20-foot drawdown contour about 1.9 miles north and 1.7 miles southeast of the pit, and a 5-foot contour about 3.3 miles north and 2.8 miles southeast (p. 22). Private wells were inventoried only within 0.5 mile, by driving public roads (pp. 10-11). Wells, farm ponds, springs and livestock water in the rest of the predicted drawdown area have not been identified or evaluated.',
+    'r-streams':'Streams and wetlands. The document filed as the Army Corps jurisdictional determination is a consultant\'s request for one, submitted for "Greenfield Timber, LLC / Proposed Greenville Industrial Development" (p. 1). It states the features "are not considered formally verified until approved in writing by the USACE" (p. 13). The fieldwork was done on February 9-10, 2026 at an Antecedent Precipitation result of "Drier than Normal" during drought (pp. 77-79).',
+    'r-wildlife':'Wildlife. SCDNR "strongly suggests acoustic surveys" for the tricolored bat and a clearing moratorium from May 1 to July 31 (Protected Species Habitat Assessment, p. 45). No acoustic survey was done. The species lists were requested for a "Commercial Development" (pp. 32, 41), not a quarry, and no wildlife agency has reviewed or concurred.',
+    'r-blast':'Blasting and neighbors. The application reports the nearest inhabited structure at 1,000 feet from blasting (Application, p. 7), and the pre-blast survey map numbers about 60 properties within one-half mile.'
+  };
+  function today(){return new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'})}
+  function build(){
+    var name=$('name').value.trim(), addr=$('address').value.trim(), contact=$('contact').value.trim();
+    var dist=$('distance').value.trim(), own=$('own').value.trim();
+    var L=[];
+    L.push('REQUEST FOR PUBLIC HEARING');
+    L.push('Mine Operating Permit Application I-002473');
+    L.push('Luck Stone Corporation, Luck Companies Dunklin Development, Greenville County');
+    L.push('');
+    L.push('To: Colby G. Myers, SCDES Mining and Reclamation');
+    L.push('Date: '+today());
+    L.push('From: '+(name||'[your name]'));
+    L.push(addr||'[your address]');
+    if(contact)L.push(contact);
+    L.push('');
+    var about=[];
+    if(dist)about.push('I live or own property '+dist.replace(/\.$/,'')+' of the proposed mine site.');
+    if($('haswell').checked)about.push('My household depends on a private well.');
+    if($('hasfarm').checked)about.push('I farm or keep livestock, a pond or irrigation near the site.');
+    if(about.length){L.push(about.join(' '));L.push('')}
+    if(own){L.push(own);L.push('')}
+    L.push('Under S.C. Code Section 48-20-70, I request a public hearing on application I-002473.');
+    var picked=Object.keys(REASONS).filter(function(k){return $(k).checked});
+    if(picked.length){
+      L.push('This request is based on the following technical reasons, taken from the applicant\'s own submittals:');
+      L.push('');
+      picked.forEach(function(k,i){L.push((i+1)+'. '+REASONS[k]);L.push('')});
+    }else{L.push('')}
+    L.push('Please also extend the written comment period, and send me written notice of the hearing and of the Department\'s decision.');
+    L.push('');
+    L.push('Sincerely,');
+    L.push(name||'[your name]');
+    return L.join('\n');
+  }
+  function render(){
+    var t=build();
+    $('letter').textContent=t;
+    $('mail').href='mailto:Colby.Myers@des.sc.gov?subject='+encodeURIComponent('Request for public hearing, Mine Application I-002473')+'&body='+encodeURIComponent(t);
+  }
+  document.addEventListener('input',render);
+  document.addEventListener('change',render);
+  $('copy').addEventListener('click',function(){
+    var t=$('letter').textContent, out=$('copied');
+    function fallback(){
+      var r=document.createRange();r.selectNodeContents($('letter'));
+      var s=getSelection();s.removeAllRanges();s.addRange(r);
+      out.textContent='Letter selected. Press Ctrl+C or Cmd+C to copy.';
+    }
+    try{navigator.clipboard.writeText(t).then(function(){out.textContent='Copied. Now paste it into the SCDES comment box or an email.'},fallback)}
+    catch(e){fallback()}
+  });
+  // Deadline status, counted in days from the notice date.
+  (function(){
+    var now=new Date();
+    var days=Math.round((new Date(2026,11,18)-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/86400000);
+    var head=$('dl-head'), body=$('dl-body');
+    if(days>1){head.textContent='Hearing requests are likely due December 18, 2026. That is '+days+' days away.'}
+    else if(days===1){head.textContent='Hearing requests are likely due tomorrow, December 18, 2026.'}
+    else if(days===0){head.textContent='Hearing requests are likely due today, December 18, 2026.'}
+    else{
+      head.textContent='The December 18 date for hearing requests may have passed.';
+      body.textContent='Send your request anyway and call SCDES to ask whether a later newspaper notice extended the date. Your letter still counts as a written comment through December 25, 2026.';
+    }
+  })();
+  render();
+})();
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
